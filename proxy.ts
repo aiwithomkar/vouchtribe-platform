@@ -18,9 +18,12 @@ export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
 
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    const pages = ['/', '/about', '/how-it-works', '/guidelines', '/terms', '/privacy', '/for-brands', '/founding-members'];
+    const pages = ['/', '/apply', '/apply/status', '/setup-local', '/about', '/how-it-works', '/guidelines', '/terms', '/privacy', '/for-brands', '/founding-members'];
     if (pages.includes(request.nextUrl.pathname)) return supabaseResponse;
-    return new NextResponse('This feature needs your own local Supabase instance. See the repository setup instructions.', { status: 503 });
+    if (request.nextUrl.pathname.startsWith('/api/')) {
+      return NextResponse.json({ error: 'Start local Supabase and configure the app to save or retrieve records.' }, { status: 503 });
+    }
+    return NextResponse.rewrite(new URL('/setup-local', request.url), { status: 503 });
   }
 
   const supabase = createServerClient(

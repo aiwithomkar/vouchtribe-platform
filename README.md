@@ -35,11 +35,11 @@ npm ci
 npm run dev
 ```
 
-Open **http://localhost:3000** and explore the home page, guidelines and **How it works**. Membership, reviews and moderation require a Supabase instance.
+Open **http://localhost:3000** and explore the home page, guidelines, **How it works** and the application form. Membership, reviews and moderation require a Supabase instance.
 
 ## Run database-backed features locally
 
-With Docker and the Supabase CLI installed, run `supabase init` and `supabase start` in this checkout. A fresh local stack applies the included migrations. Get the local API URL and keys from `supabase status`. Put the local values of `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and the server-only `SUPABASE_SERVICE_ROLE_KEY` in your ignored `.env.local`, then restart Next.js. Use synthetic accounts when exploring the role-specific flows.
+With Docker and the Supabase CLI installed, run `supabase init` and `supabase start` in this checkout. A fresh local stack applies the included migrations. Get the local API URL and keys from `supabase status`. Put the local values of `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and the server-only `SUPABASE_SERVICE_ROLE_KEY` in your ignored `.env.local`, then restart Next.js. The migrations create a private, size-limited evidence bucket. Use synthetic accounts and files when exploring the role-specific flows.
 
 ## Source layout
 
@@ -57,4 +57,4 @@ npm run build
 python3 scripts/check_migrations.py
 ```
 
-The database check uses local PostgreSQL executables (`initdb`, `pg_ctl`, `psql`) to apply every migration against a temporary database with minimal Supabase auth stubs. It submits a fictional review, approves it and removes it, checking what is visible at each step.
+The database check uses local PostgreSQL executables (`initdb`, `pg_ctl`, `psql`) to apply every migration against a temporary database with minimal Supabase auth and storage schema stubs. It submits a fictional review, approves it and removes it, checking what is visible at each step.

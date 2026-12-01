@@ -8,6 +8,10 @@ AUTH_STUBS = """
 CREATE ROLE anon;
 CREATE ROLE authenticated;
 CREATE ROLE service_role;
+CREATE SCHEMA storage;
+CREATE TABLE storage.buckets(id text PRIMARY KEY, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
+CREATE TABLE storage.objects(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), bucket_id text, name text);
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
 CREATE SCHEMA auth;
 CREATE TABLE auth.users (id uuid PRIMARY KEY);
 CREATE FUNCTION auth.uid() RETURNS uuid STABLE LANGUAGE sql AS 'SELECT null::uuid';
@@ -19,7 +23,8 @@ SELECT NOT EXISTS (
   WHERE table_schema = 'public' AND table_name = 'public_reviews'
     AND column_name IN ('reviewer_id','evidence_urls')
 ) AND has_table_privilege('anon', 'public.public_reviews', 'SELECT')
-  AND pg_get_viewdef('public.public_reviews'::regclass) LIKE '%approved%';
+  AND pg_get_viewdef('public.public_reviews'::regclass) LIKE '%approved%'
+  AND EXISTS (SELECT 1 FROM storage.buckets WHERE id = 'evidence' AND NOT public AND file_size_limit = 5242880);
 """
 
 

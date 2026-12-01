@@ -50,8 +50,10 @@ export function EvidenceUpload({ urls, onChange, maxFiles = 3 }: EvidenceUploadP
     setUploading(true)
     try {
       const supabase = createClient()
-      const ext = file.name.split('.').pop()
-      const path = `evidence/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) throw new Error('Sign in to attach evidence.')
+      const extension = file.type === 'application/pdf' ? 'pdf' : file.type.split('/')[1]
+      const path = `${user.id}/${crypto.randomUUID()}.${extension}`
 
       const { error: uploadError } = await supabase.storage
         .from('evidence')
