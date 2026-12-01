@@ -54,10 +54,7 @@ export function Select({
   name,
   required,
 }: SelectProps) {
-  // Radix doesn't accept '' as a valid item value (reserved for "no selection"
-  // / placeholder state). Convert empty value to undefined for the Root, and
-  // skip the empty-string option from the items list.
-  const normalizedValue = value && value !== '' ? value : undefined
+  // Radix reserves the empty string for the controlled placeholder state.
   const visibleOptions = options.filter((o) => o.value !== '')
 
   return (
@@ -69,7 +66,7 @@ export function Select({
       )}
 
       <RadixSelect.Root
-        value={normalizedValue}
+        value={value}
         onValueChange={(v) => onChange?.({ target: { value: v } })}
         disabled={disabled}
         name={name}

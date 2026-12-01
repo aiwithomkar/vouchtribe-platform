@@ -39,6 +39,8 @@ def check():
             subprocess.run(client, input=AUTH_STUBS, text=True, check=True)
             for migration in files:
                 subprocess.run(client + ["-f", str(migration)], check=True)
+            scenario = MIGRATIONS.parents[1] / "tests" / "review_visibility.sql"
+            subprocess.run(client + ["-f", str(scenario)], check=True)
             result = subprocess.check_output(client + ["-Atc", CHECK_VIEW], text=True)
             if result.strip() != "t":
                 raise RuntimeError("Unexpected public review projection")

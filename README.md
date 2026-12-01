@@ -18,6 +18,14 @@ flowchart LR
     P --> B
 ```
 
+<details><summary>View a submitted creator application</summary>
+
+![Creator membership form populated with fictional details](docs/creator-application.png)
+
+![Confirmation after saving a fictional creator application to a local PostgreSQL database](docs/application-received.png)
+
+</details>
+
 ## Open the public UI
 
 Use Node 22.12+.
@@ -49,4 +57,4 @@ npm run build
 python3 scripts/check_migrations.py
 ```
 
-The database check uses local PostgreSQL executables (`initdb`, `pg_ctl`, `psql`) to apply every migration against a temporary database with minimal Supabase auth stubs.
+The database check uses local PostgreSQL executables (`initdb`, `pg_ctl`, `psql`) to apply every migration against a temporary database with minimal Supabase auth stubs. It submits a fictional review, approves it and removes it, checking what is visible at each step.

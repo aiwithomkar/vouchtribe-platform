@@ -29,7 +29,10 @@ export async function POST(request: Request) {
 
   // Verify Turnstile captcha
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY
-  if (turnstileSecret && body.turnstile_token) {
+  if (turnstileSecret) {
+    if (!body.turnstile_token) {
+      return NextResponse.json({ error: 'Please complete the captcha.' }, { status: 400 })
+    }
     const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
